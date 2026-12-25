@@ -1,0 +1,13 @@
+{
+  "name": "htu-student-transcript-system",
+  "version": "4.0.0",
+  "description": "HTU Student Transcript System with SQLite database",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "reset-admin": "node reset-admin.js"
+  }
+}

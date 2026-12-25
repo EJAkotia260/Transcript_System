@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="images/htu-logo.png" rel="icon" type="image/png">
+  <title>Student Transcript System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p style="padding:1rem">This system needs JavaScript enabled.</p></noscript>
+
+  <!-- ============ LOGIN / PASSWORD RECOVERY ============ -->
+  <section id="login-view" class="login">
+    <div class="login-shell">
+      <aside class="login-branding" aria-label="Ho Technical University">
+        <img src="images/htu-logo.png" alt="Ho Technical University logo">
+      </aside>
+
+      <div class="login-panel">
+        <!-- Sign in -->
+        <form id="login-form" class="login-form" autocomplete="off">
+          <div id="login-role-switch" class="login-role-switch" role="group" aria-label="Choose account type">
+            <button type="button" class="active" data-login-role="admin" aria-pressed="true">Administrator</button>
+            <button type="button" data-login-role="student" aria-pressed="false">Student</button>
+          </div>
+          <h1>Ho Technical University</h1>
+          <p class="login-intro">Welcome, please log in to continue.</p>
+
+          <div id="admin-login-fields">
+            <div id="admin-email-field">
+              <label for="admin-login-email">School email</label>
+              <input id="admin-login-email" type="email" autocomplete="username" maxlength="80" placeholder="name@htu.edu.gh">
+            </div>
+            <label for="login-secret" id="login-secret-label">Password</label>
+            <div class="password-field">
+              <input id="login-secret" type="password" autocomplete="current-password" maxlength="40">
+              <button type="button" class="password-toggle" data-toggle-password="#login-secret" aria-controls="login-secret" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <div id="student-login-fields" hidden>
+            <label for="login-student-id">Student ID / Index Number</label>
+            <input id="login-student-id" class="digits-only" type="text" inputmode="numeric" autocomplete="username" maxlength="20">
+            <label for="login-student-password">Password</label>
+            <div class="password-field">
+              <input id="login-student-password" type="password" autocomplete="current-password" maxlength="40">
+              <button type="button" class="password-toggle" data-toggle-password="#login-student-password" aria-controls="login-student-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <div class="login-forgot">
+            <a href="#" id="forgot-link" data-auth="recover">Forgot password?</a>
+          </div>
+          <p class="hint" id="login-hint"></p>
+          <p id="login-error" class="error" role="alert"></p>
+
+          <div class="login-actions">
+            <a class="login-enquiries" href="mailto:admissions@htu.edu.gh">Enquiries</a>
+            <button type="submit" class="btn primary" id="login-btn">Login</button>
+          </div>
+          <p class="login-support">Need help? <a href="mailto:info@htu.edu.gh">Contact us</a></p>
+        </form>
+
+        <!-- Recover password -->
+        <form id="recover-form" class="login-form" autocomplete="off" hidden>
+          <h1>Reset password</h1>
+          <p class="login-intro">Enter your Student ID (or administrator school email) to reset your password.</p>
+
+          <label for="rc-id">Student ID / School email</label>
+          <input id="rc-id" type="text" maxlength="80" required>
+
+          <div id="rc-step2" hidden>
+            <p class="question" id="rc-question"></p>
+            <label for="rc-answer">Your answer</label>
+            <input id="rc-answer" maxlength="60">
+
+            <label for="rc-pass">New password</label>
+            <div class="password-field">
+              <input id="rc-pass" type="password" maxlength="40" autocomplete="new-password">
+              <button type="button" class="password-toggle" data-toggle-password="#rc-pass" aria-controls="rc-pass" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+
+            <label for="rc-pass2">Confirm new password</label>
+            <div class="password-field">
+              <input id="rc-pass2" type="password" maxlength="40" autocomplete="new-password">
+              <button type="button" class="password-toggle" data-toggle-password="#rc-pass2" aria-controls="rc-pass2" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <p id="recover-error" class="error" role="alert"></p>
+          <button type="submit" class="btn primary" id="rc-submit">Find my account</button>
+          <button type="button" class="btn" data-auth="login">Back to sign in</button>
+        </form>
+
+        <footer class="login-footer">
+          <span>&copy; Ho Technical University</span>
+          <a href="mailto:info@htu.edu.gh">School email: info@htu.edu.gh</a>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIRST-TIME ADMINISTRATOR SETUP ============ -->
+  <section id="admin-setup-view" class="login" hidden>
+    <form id="admin-setup-form" class="card login-card" autocomplete="off">
+      <h4>Create administrator account</h4>
+      <p class="muted">Your demo sign-in is verified. Set up your HTU school email and a new password to finish.</p>
+      <label for="admin-setup-email">School email</label>
+      <input id="admin-setup-email" type="email" autocomplete="email" maxlength="80" placeholder="name@htu.edu.gh" required>
+      <label for="admin-setup-password">New password</label>
+      <div class="password-field">
+        <input id="admin-setup-password" type="password" autocomplete="new-password" minlength="8" maxlength="40" required>
+        <button type="button" class="password-toggle" data-toggle-password="#admin-setup-password" aria-controls="admin-setup-password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <label for="admin-setup-confirm">Confirm new password</label>
+      <div class="password-field">
+        <input id="admin-setup-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="40" required>
+        <button type="button" class="password-toggle" data-toggle-password="#admin-setup-confirm" aria-controls="admin-setup-confirm" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p id="admin-setup-error" class="error" role="alert"></p>
+      <button type="submit" class="btn primary" id="admin-setup-btn">Create account</button>
+      <button type="button" class="btn" id="admin-setup-cancel">Back to sign in</button>
+    </form>
+  </section>
+
+  <!-- ============ CHOOSE A NEW PASSWORD (first sign-in or after an administrator reset) ============ -->
+  <section id="password-change-view" class="login" hidden>
+    <form id="password-change-form" class="card login-card" autocomplete="off">
+      <h4>Set your new password</h4>
+      <p class="muted">For your security, choose a new password before continuing.</p>
+      <label for="new-password">New password</label>
+      <div class="password-field">
+        <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="40" required>
+        <button type="button" class="password-toggle" data-toggle-password="#new-password" aria-controls="new-password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <label for="confirm-password">Confirm new password</label>
+      <div class="password-field">
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="40" required>
+        <button type="button" class="password-toggle" data-toggle-password="#confirm-password" aria-controls="confirm-password" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p id="change-password-error" class="error" role="alert"></p>
+      <button type="submit" class="btn primary" id="change-password-btn">Save new password</button>
+      <button type="button" class="btn" id="change-password-cancel">Sign out</button>
+    </form>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="app" hidden>
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="side-brand">
+        <img src="images/htu-logo.png" alt="HTU logo">
+        <div><b>HTU</b><span>TRANSCRIPT SYSTEM</span></div>
+      </div>
+
+      <div class="side-scroll">
+        <p class="side-label">MAIN MENU</p>
+        <nav id="nav">
+          <button data-view="dashboard" class="side-btn admin-only"><span class="ico" aria-hidden="true">&#9638;</span>Dashboard</button>
+          <button data-view="students" class="side-btn admin-only"><span class="ico" aria-hidden="true">&#9786;</span>Students</button>
+          <button data-view="courses" class="side-btn admin-only"><span class="ico" aria-hidden="true">&#9776;</span>Courses</button>
+          <button data-view="results" class="side-btn admin-only"><span class="ico" aria-hidden="true">&#9998;</span>Results</button>
+          <button data-view="transcript" class="side-btn"><span class="ico" aria-hidden="true">&#9636;</span>Transcript</button>
+        </nav>
+      </div>
+
+      <div class="side-bottom">
+        <div class="side-user">
+          <span id="who"></span>
+          <small id="who-role"></small>
+        </div>
+        <button data-view="settings" class="side-btn"><span class="ico" aria-hidden="true">&#9881;</span>Settings</button>
+        <button id="logout" class="side-btn"><span class="ico" aria-hidden="true">&#10162;</span>Logout</button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <button type="button" id="menu-toggle" class="menu-toggle no-print">&#9776; Menu</button>
+
+      <main>
+        <!-- Dashboard -->
+        <section id="view-dashboard" class="view">
+          <h2>Dashboard</h2>
+          <div class="stats" id="stats"></div>
+          <div class="card">
+            <h3>Students by class</h3>
+            <div id="class-chart" class="bars"></div>
+          </div>
+          <div class="card">
+            <h3>Recent results</h3>
+            <div class="table-wrap"><table id="recent-table"></table></div>
+          </div>
+          <div class="card">
+            <h3>Test data</h3>
+            <p class="muted">Load 200 example students with courses, results and logins to try the system. Every test student signs in with their Student ID and the password <code>student123</code>, then chooses a new password. This replaces all current students, courses and results.</p>
+            <button class="btn" data-action="seed">Load test data (200 students)</button>
+            <button class="btn danger" data-action="reset">Delete all data</button>
+          </div>
+          <div class="card" id="local-tools" hidden>
+            <h3>Backup</h3>
+            <p class="muted">In this version the data is stored inside this browser on this computer. Download a backup regularly, especially before clearing browser data.</p>
+            <button class="btn" data-action="backup">Download backup</button>
+            <button class="btn" data-action="restore">Restore from backup</button>
+            <input type="file" id="restore-file" accept="application/json,.json" hidden>
+          </div>
+        </section>
+
+        <!-- Students -->
+        <section id="view-students" class="view">
+          <h2>Students</h2>
+          <form id="student-form" class="card grid" autocomplete="off">
+            <input type="hidden" id="student-edit-id">
+            <div><label for="st-id">Student ID</label><input id="st-id" class="digits-only" inputmode="numeric" required minlength="3" maxlength="20"></div>
+            <div><label for="st-email">Student email</label><input id="st-email" type="email" readonly tabindex="-1" placeholder="Made from the Student ID"></div>
+            <div><label for="st-name">Full name</label><input id="st-name" required maxlength="80"></div>
+            <div><label for="st-prog">Programme</label><input id="st-prog" required maxlength="80" placeholder="BSc Computer Science"></div>
+            <div><label for="st-level">Level</label>
+              <select id="st-level"><option>100</option><option>200</option><option>300</option><option>400</option></select>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn primary" id="st-submit">Add student</button>
+              <button type="button" class="btn" id="st-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <p class="muted-note" style="margin:-.4rem 0 1rem">A new student gets a login automatically. Their first password is their Student ID, and they must choose a new one at first sign-in.</p>
+          <div class="card">
+            <input id="st-search" type="search" placeholder="Search by name, ID or email…" aria-label="Search students">
+            <div class="table-wrap"><table id="students-table"></table></div>
+          </div>
+        </section>
+
+        <!-- Courses -->
+        <section id="view-courses" class="view">
+          <h2>Courses</h2>
+          <form id="course-form" class="card grid" autocomplete="off">
+            <input type="hidden" id="co-edit-code">
+            <div><label for="co-code">Course code</label><input id="co-code" required minlength="3" maxlength="12" pattern="[A-Za-z0-9]{3,12}" title="3 to 12 letters or digits" placeholder="CSC201"></div>
+            <div><label for="co-title">Title</label><input id="co-title" required maxlength="80"></div>
+            <div><label for="co-credits">Credit hours</label><input id="co-credits" type="number" min="1" max="6" step="1" value="3" required></div>
+            <div class="actions">
+              <button type="submit" class="btn primary" id="co-submit">Add course</button>
+              <button type="button" class="btn" id="co-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <div class="card">
+            <div class="table-wrap"><table id="courses-table"></table></div>
+          </div>
+        </section>
+
+        <!-- Results -->
+        <section id="view-results" class="view">
+          <h2>Results</h2>
+          <form id="result-form" class="card grid" autocomplete="off">
+            <div><label for="rs-student">Student</label><select id="rs-student" required></select></div>
+            <div><label for="rs-course">Course</label><select id="rs-course" required></select></div>
+            <div><label for="rs-level">Level</label>
+              <select id="rs-level"><option>100</option><option>200</option><option>300</option><option>400</option></select>
+            </div>
+            <div><label for="rs-sem">Semester</label>
+              <select id="rs-sem"><option value="1">1</option><option value="2">2</option></select>
+            </div>
+            <div><label for="rs-score">Score (0-100)</label>
+              <input id="rs-score" type="number" min="0" max="100" step="1" required>
+              <div id="rs-preview" class="preview"></div>
+            </div>
+            <div class="actions"><button type="submit" class="btn primary">Save result</button></div>
+          </form>
+          <div class="card">
+            <label for="rs-filter">Filter by student</label>
+            <select id="rs-filter"></select>
+            <div class="table-wrap"><table id="results-table"></table></div>
+            <p class="muted-note" id="results-note"></p>
+          </div>
+        </section>
+
+        <!-- Transcript -->
+        <section id="view-transcript" class="view">
+          <div class="no-print">
+            <h2>Transcript</h2>
+            <div class="card row">
+              <div class="admin-only grow">
+                <label for="tr-search">Search by Student ID / Index Number</label>
+                <input id="tr-search" class="digits-only" type="text" inputmode="numeric" maxlength="20" placeholder="Type the ID, e.g. 0325080010" autocomplete="off">
+                <div id="tr-matches" class="matches"></div>
+              </div>
+              <button class="btn primary" id="tr-print">Print / Save as PDF</button>
+            </div>
+          </div>
+          <div id="transcript" class="transcript"></div>
+        </section>
+
+        <!-- Settings -->
+        <section id="view-settings" class="view">
+          <h2>Settings</h2>
+          <div class="card">
+            <h3>My account</h3>
+            <div class="info" id="account-info"></div>
+          </div>
+
+          <!-- Administrator only: student logins -->
+          <div class="admin-only">
+            <h3>Student accounts</h3>
+            <form id="user-form" class="card grid" autocomplete="off">
+              <div><label for="us-id">Student ID / Index Number</label><input id="us-id" class="digits-only" type="text" inputmode="numeric" required maxlength="20"></div>
+              <div><label for="us-pass">Initial password</label><input id="us-pass" type="text" minlength="6" maxlength="40" required></div>
+              <div class="actions">
+                <button type="button" class="btn" id="us-gen">Generate password</button>
+                <button type="submit" class="btn primary">Create account</button>
+              </div>
+            </form>
+            <p class="muted">Every student already gets a login when they are added (first password = their Student ID). Use this form only for a student who has no login, or to give them a different first password. They must choose their own password at first sign-in.</p>
+            <div class="card">
+              <input id="us-search" type="search" class="search-small" placeholder="Search accounts by name or ID…" aria-label="Search accounts">
+              <div class="table-wrap"><table id="users-table"></table></div>
+              <p class="muted-note" id="users-note"></p>
+            </div>
+          </div>
+
+          <h3>My password</h3>
+          <form id="password-form" class="card grid" autocomplete="off">
+            <div><label for="pw-old">Current password</label><input id="pw-old" type="password" required maxlength="40" autocomplete="current-password"></div>
+            <div><label for="pw-new">New password</label><input id="pw-new" type="password" minlength="8" maxlength="40" required autocomplete="new-password"></div>
+            <div><label for="pw-new2">Confirm new password</label><input id="pw-new2" type="password" minlength="8" maxlength="40" required autocomplete="new-password"></div>
+            <div class="actions"><button type="submit" class="btn primary">Change password</button></div>
+          </form>
+          <h3>Password recovery</h3>
+          <form id="question-form" class="card grid" autocomplete="off">
+            <div><label for="sq-question">Security question</label><select id="sq-question"></select></div>
+            <div><label for="sq-answer">Answer</label><input id="sq-answer" maxlength="60" required></div>
+            <div class="actions"><button type="submit" class="btn primary">Save recovery question</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="seed-data.js"></script>
+  <script src="local-api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
